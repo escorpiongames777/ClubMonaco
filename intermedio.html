@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Redirigiendo...</title>
+  <meta name="robots" content="noindex,nofollow">
+
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src='https://connect.facebook.net/en_US/fbevents.js';s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script');
+
+    fbq('init', '2397520850666382');
+    fbq('track', 'PageView');
+
+    fbq('trackCustom','Registro',{step:'intermedio'});
+
+    // ROTACIÓN BALANCEADA (4 líneas)
+    const WSP_NUMS = [
+      "595994842196",
+      "5219511029026",
+      "595992104953",
+      "595991442185"
+    ];
+
+    const WSP_TEXT = "Hola quiero mi bono del 25%!";
+
+    function pickNumberBalanced(){
+      const key = "wsp_rr_idx_v1";
+      let idx = parseInt(localStorage.getItem(key), 10);
+      if (Number.isNaN(idx)) idx = Math.floor(Math.random() * WSP_NUMS.length);
+      const chosen = WSP_NUMS[idx % WSP_NUMS.length];
+      localStorage.setItem(key, String((idx + 1) % WSP_NUMS.length));
+      return chosen;
+    }
+
+    function buildWaLink(){
+      const num = pickNumberBalanced();
+      return "https://wa.me/" + num + "?text=" + encodeURIComponent(WSP_TEXT);
+    }
+
+    setTimeout(()=>{
+      window.location.replace(buildWaLink());
+    },200);
+  </script>
+
+  <style>
+    body{
+      background:#0b0b0f;
+      color:#fff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      font-family:Inter, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  Redirigiendo...
+</body>
+</html>
